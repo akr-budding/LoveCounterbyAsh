@@ -55,7 +55,8 @@ export function sanitizeEvent(raw, now = Date.now()) {
   const title = typeof raw.title === 'string' ? raw.title.trim().slice(0, MAX_TITLE_LENGTH) : '';
   const date = typeof raw.date === 'string' ? raw.date.trim() : '';
   const time = normalizeTime(raw.time);
-  if (!title || !isValidDateString(date) || !isValidTimeString(time)) return null;
+  // Time is optional ("" = no time); when present it must be valid.
+  if (!title || !isValidDateString(date) || (time && !isValidTimeString(time))) return null;
 
   const createdAt = finiteOr(raw.createdAt, now);
   return {

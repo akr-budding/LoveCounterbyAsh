@@ -3,13 +3,12 @@ import { Heart, PencilLine, Sparkles, X } from 'lucide-react';
 import {
   MAX_YEAR,
   MIN_YEAR,
-  currentTimeString,
   isValidDateString,
   isValidTimeString,
+  memoryWallClockMs,
   normalizeTime,
-  todayDateString,
-  toWallClockMs,
   nowToWallClockMs,
+  todayDateString,
 } from '../utils/dateUtils.js';
 import { MAX_NOTES_LENGTH, MAX_TITLE_LENGTH } from '../utils/storage.js';
 import Modal from './Modal.jsx';
@@ -25,9 +24,10 @@ function validate(form, badInput) {
     errors.date = `Please choose a real date between ${MIN_YEAR} and ${MAX_YEAR} 📅`;
   }
 
-  if (badInput.time) errors.time = 'That time looks a little off ⏰';
-  else if (!form.time) errors.time = 'What time was it? ⏰';
-  else if (!isValidTimeString(normalizeTime(form.time))) errors.time = 'That time looks a little off ⏰';
+  // Time is optional: blank is fine, but a half-typed or invalid time is not.
+  if (badInput.time || (form.time && !isValidTimeString(normalizeTime(form.time)))) {
+    errors.time = 'That time looks a little off — fix it or clear it ⏰';
+  }
 
   return errors;
 }
@@ -38,7 +38,7 @@ export default function EventModal({ event, onSave, onClose }) {
   const [initial] = useState(() =>
     isEdit
       ? { title: event.title, date: event.date, time: event.time, notes: event.notes }
-      : { title: '', date: todayDateString(), time: currentTimeString(), notes: '' },
+      : { title: '', date: todayDateString(), time: '', notes: '' },
   );
   const [form, setForm] = useState(initial);
   const [badInput, setBadInput] = useState({ date: false, time: false });
@@ -51,8 +51,18 @@ export default function EventModal({ event, onSave, onClose }) {
   const ids = { heading: useId(), intro: useId(), title: useId(), date: useId(), time: useId(), notes: useId() };
 
   const dirty = Object.keys(initial).some((key) => initial[key] !== form[key]);
-  const eventMs = toWallClockMs(form.date, normalizeTime(form.time));
+  const eventMs = memoryWallClockMs(form.date, normalizeTime(form.time));
   const isFutureDate = eventMs !== null && eventMs > nowToWallClockMs();
+
+  function clearTime() {
+    const nextForm = { ...form, time: '' };
+    const nextBad = { ...badInput, time: false };
+    if (timeRef.current) timeRef.current.value = '';
+    setForm(nextForm);
+    setBadInput(nextBad);
+    if (submitted) setErrors(validate(nextForm, nextBad));
+    timeRef.current?.focus();
+  }
 
   function update(field) {
     return (changeEvent) => {
@@ -156,9 +166,16 @@ export default function EventModal({ event, onSave, onClose }) {
             </div>
 
             <div className={`field${errors.time ? ' has-error' : ''}`}>
-              <label htmlFor={ids.time} className="field__label">
-                Time <span className="field__required" aria-hidden="true">*</span>
-              </label>
+              <div className="field__label-row">
+                <label htmlFor={ids.time} className="field__label">
+                  Time <span className="field__optional">(optional)</span>
+                </label>
+                {(form.time || badInput.time) && (
+                  <button type="button" className="field__clear" onClick={clearTime} aria-label="Clear time">
+                    Clear
+                  </button>
+                )}
+              </div>
               <input
                 ref={timeRef}
                 id={ids.time}
@@ -166,14 +183,16 @@ export default function EventModal({ event, onSave, onClose }) {
                 type="time"
                 value={form.time}
                 onChange={update('time')}
-                required
-                aria-required="true"
                 aria-invalid={errors.time ? 'true' : 'false'}
-                aria-describedby={describedBy('time')}
+                aria-describedby={errors.time ? `${ids.time}-error` : `${ids.time}-hint`}
               />
-              {errors.time && (
+              {errors.time ? (
                 <p id={`${ids.time}-error`} className="field__error">
                   {errors.time}
+                </p>
+              ) : (
+                <p id={`${ids.time}-hint`} className="field__hint">
+                  {form.time ? 'Counting from this exact minute ⏱️' : 'Leave blank to count from the start of the day'}
                 </p>
               )}
             </div>

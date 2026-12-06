@@ -68,6 +68,14 @@ export function toWallClockMs(dateStr, timeStr) {
   return Date.UTC(year, month - 1, day, hours, minutes, 0, 0);
 }
 
+/**
+ * A memory's moment on the wall-clock timeline. Time is optional: a memory
+ * without one counts from the start of its day (midnight).
+ */
+export function memoryWallClockMs(dateStr, timeStr) {
+  return toWallClockMs(dateStr, timeStr ? timeStr : '00:00');
+}
+
 /** The device's current local wall-clock time on the same timeline (whole seconds). */
 export function nowToWallClockMs(nowMs = Date.now()) {
   const now = new Date(nowMs);

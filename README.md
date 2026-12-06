@@ -2,11 +2,11 @@
 
 **Every little moment matters.**
 
-LoveCounter is a small romantic diary for the moments you want to keep: the day you met, a first date, a promise. Each memory gets a title, a date and time, a few notes, and a **live counter** that ticks every second to show how long it has been. If the moment is still ahead, it counts down instead.
+LoveCounter is a small romantic diary for the moments you want to keep: the day you met, a first date, a promise. Each memory gets a title, a date, an optional time, a few notes, and a **live counter** that ticks every second to show how long it has been. If the moment is still ahead, it counts down instead.
 
 It runs entirely in the browser. It needs no server, no accounts and no paid services, and it can be hosted for free on GitHub Pages.
 
-> Crafted with love by Ashwini ❤️ · Made for our little universe ♡
+> Crafted with love by Ashwini for ❤️ SONA · Made for our little universe ♡
 
 ---
 
@@ -20,6 +20,7 @@ It runs entirely in the browser. It needs no server, no accounts and no paid ser
 - **Search and sort.** Search titles and notes (matches are highlighted). Sort by latest, oldest or upcoming.
 - **Sharing.** Uses your phone's native share sheet where available, and copies to the clipboard otherwise.
 - **✨ Little Reminder.** Soft romantic messages that rotate on their own.
+- **💡 Little Facts.** Playful, live-updating facts about the time since your first memory (heartbeats, sunrises, full moons, kilometres around the Sun…). Tap 🔀 to shuffle to another one.
 - **Two themes.** *Soft pink* (the default) and *dark romance*. Your choice is remembered.
 - **Backups.** Download all memories as a file and restore them later, even on another device.
 - **Mobile first.** Works on screens from 320px wide up to large desktops. Dialogs open as bottom sheets on phones, and every button is easy to tap.
@@ -178,4 +179,4 @@ LoveCounterbyAsh/
 
 ---
 
-<p align="center">Made for our little universe ♡<br/><b>Crafted with love by Ashwini ❤️</b><br/>💜 I purple you</p>
+<p align="center">Made for our little universe ♡<br/><b>Crafted with love by Ashwini for ❤️ SONA</b><br/>💜 I purple you</p>

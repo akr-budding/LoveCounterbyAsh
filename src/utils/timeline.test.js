@@ -54,6 +54,12 @@ describe('buildTimeline', () => {
     expect(items.find((item) => item.key === 'ring').isFuture).toBe(false);
   });
 
+  it('sorts a memory without a time as the start of its day', () => {
+    const sameDay = [make('evening', 'Dinner', '2026-03-14', '20:00'), make('allday', 'Our day', '2026-03-14', '')];
+    const { items } = buildTimeline(sameDay, { sort: 'oldest', nowWallMs: now });
+    expect(titlesOf(items)).toEqual(['allday', 'evening']);
+  });
+
   it('explains when nothing is upcoming', () => {
     const past = events.filter((event) => event.date < '2026-12-06');
     const { items } = buildTimeline(past, { sort: 'upcoming', nowWallMs: now });

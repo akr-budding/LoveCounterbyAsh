@@ -1,0 +1,98 @@
+.little-facts {
+  padding: 14px 18px 18px;
+  overflow: hidden;
+}
+
+.little-facts::after {
+  content: '';
+  position: absolute;
+  top: -70px;
+  left: -60px;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 170, 210, 0.28), transparent 65%);
+  pointer-events: none;
+}
+
+.little-facts > * {
+  position: relative;
+  z-index: 1;
+}
+
+.little-facts__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.little-facts__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rose-strong);
+}
+
+.little-facts__shuffle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-right: -8px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-faint);
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.3s var(--ease-spring);
+}
+
+.little-facts__shuffle:hover {
+  background: var(--pink-tint);
+  color: var(--rose-strong);
+}
+
+.little-facts__shuffle:active {
+  transform: scale(0.88) rotate(-12deg);
+}
+
+.little-facts__since {
+  margin-top: 2px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-faint);
+  overflow-wrap: anywhere;
+}
+
+.little-facts__fact {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 3.2em;
+  margin-top: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--heading);
+  animation: fade-up 0.5s var(--ease-out);
+}
+
+.little-facts__emoji {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  background: var(--pink-tint);
+  font-size: 1.25rem;
+  line-height: 1;
+}

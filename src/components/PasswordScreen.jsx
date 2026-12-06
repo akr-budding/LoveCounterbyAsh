@@ -146,7 +146,7 @@ export default function PasswordScreen({ onUnlock }) {
         </div>
       </main>
 
-      <footer className="lock-screen__footer">Crafted with love by Ashwini ❤️</footer>
+      <footer className="lock-screen__footer">Crafted with love by Ashwini for ❤️ SONA</footer>
     </div>
   );
 }

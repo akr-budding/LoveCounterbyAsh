@@ -3,15 +3,18 @@ import {
   formatEventDateLong,
   formatEventTime,
   getElapsed,
+  memoryWallClockMs,
   nowToWallClockMs,
-  toWallClockMs,
 } from './dateUtils.js';
 
 /** The text shared for one memory. */
 export function buildShareText(event, nowMs = Date.now()) {
-  const lines = [`💗 ${event.title}`, `📅 ${formatEventDateLong(event.date)} · ${formatEventTime(event.time)}`];
+  const when = event.time
+    ? `${formatEventDateLong(event.date)} · ${formatEventTime(event.time)}`
+    : formatEventDateLong(event.date);
+  const lines = [`💗 ${event.title}`, `📅 ${when}`];
 
-  const eventMs = toWallClockMs(event.date, event.time);
+  const eventMs = memoryWallClockMs(event.date, event.time);
   if (eventMs !== null) {
     const elapsed = getElapsed(eventMs, nowToWallClockMs(nowMs));
     const duration = formatDuration(elapsed);

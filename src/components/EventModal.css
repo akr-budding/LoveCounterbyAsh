@@ -105,6 +105,33 @@
   color: var(--text);
 }
 
+.field__label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.field__clear {
+  margin: -8px -4px;
+  padding: 8px 4px; /* bigger tap target without moving the label */
+  border: 0;
+  background: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: inherit;
+  color: var(--rose-strong);
+}
+
+.field__clear:hover {
+  text-decoration: underline;
+}
+
+.field__hint {
+  font-size: 0.8rem;
+  color: var(--text-faint);
+}
+
 .field__required {
   color: var(--rose);
 }

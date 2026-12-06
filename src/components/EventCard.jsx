@@ -72,10 +72,12 @@ function EventCard({ event, eventMs, isFuture, query, spotlight, onEdit, onDelet
           <Calendar size={15} aria-hidden="true" />
           <time dateTime={event.date}>{formatEventDate(event.date)}</time>
         </span>
-        <span className="meta-chip">
-          <Clock size={15} aria-hidden="true" />
-          <time dateTime={`${event.date}T${event.time}`}>{formatEventTime(event.time)}</time>
-        </span>
+        {event.time && (
+          <span className="meta-chip">
+            <Clock size={15} aria-hidden="true" />
+            <time dateTime={`${event.date}T${event.time}`}>{formatEventTime(event.time)}</time>
+          </span>
+        )}
       </div>
 
       <LiveCounter eventMs={eventMs} />

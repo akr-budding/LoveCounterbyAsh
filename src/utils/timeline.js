@@ -1,4 +1,4 @@
-import { toWallClockMs } from './dateUtils.js';
+import { memoryWallClockMs } from './dateUtils.js';
 
 export const SORT_OPTIONS = [
   { value: 'latest', label: 'Latest' },
@@ -8,7 +8,7 @@ export const SORT_OPTIONS = [
 
 export const SORT_VALUES = SORT_OPTIONS.map((option) => option.value);
 
-export const eventWallMs = (event) => toWallClockMs(event.date, event.time) ?? 0;
+export const eventWallMs = (event) => memoryWallClockMs(event.date, event.time) ?? 0;
 
 /** Case-insensitive search across a memory's title and notes. */
 export function matchesQuery(event, query) {

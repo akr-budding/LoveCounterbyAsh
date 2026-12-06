@@ -11,6 +11,7 @@ import {
   getElapsed,
   isValidDateString,
   isValidTimeString,
+  memoryWallClockMs,
   normalizeTime,
   nowToWallClockMs,
   toWallClockMs,
@@ -119,6 +120,15 @@ describe('calendarDiff', () => {
       seconds: 0,
     });
     expect(() => calendarDiff(at('2026-12-06'), at('2026-12-05'))).toThrow(RangeError);
+  });
+});
+
+describe('memoryWallClockMs', () => {
+  it('counts a memory without a time from midnight', () => {
+    expect(memoryWallClockMs('2026-02-14', '')).toBe(at('2026-02-14', '00:00'));
+    expect(memoryWallClockMs('2026-02-14', undefined)).toBe(at('2026-02-14', '00:00'));
+    expect(memoryWallClockMs('2026-02-14', '18:30')).toBe(at('2026-02-14', '18:30'));
+    expect(memoryWallClockMs('2026-02-30', '')).toBeNull();
   });
 });
 

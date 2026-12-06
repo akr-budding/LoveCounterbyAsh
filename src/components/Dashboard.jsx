@@ -17,6 +17,7 @@ import EventTimeline from './EventTimeline.jsx';
 import Footer from './Footer.jsx';
 import Header from './Header.jsx';
 import HeartBurst from './HeartBurst.jsx';
+import LittleFacts from './LittleFacts.jsx';
 import LittleReminder from './LittleReminder.jsx';
 import StoryCard from './StoryCard.jsx';
 import { useToast } from './Toast.jsx';
@@ -185,6 +186,7 @@ export default function Dashboard({ theme, onToggleTheme, onLock }) {
         <main className="dashboard">
           <aside className="dashboard__side" aria-label="Our story">
             <StoryCard events={events} />
+            <LittleFacts events={events} />
             <LittleReminder />
           </aside>
 

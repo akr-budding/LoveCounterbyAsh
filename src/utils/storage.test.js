@@ -86,6 +86,18 @@ describe('sanitizeEvent', () => {
   });
 });
 
+describe('optional time', () => {
+  it('keeps memories saved without a time', () => {
+    const clean = sanitizeEvent({ title: 'Our day', date: '2026-02-14', time: '' });
+    expect(clean).toMatchObject({ title: 'Our day', time: '' });
+    expect(sanitizeEvent({ title: 'Our day', date: '2026-02-14' })).toMatchObject({ time: '' });
+  });
+
+  it('still rejects an invalid time', () => {
+    expect(sanitizeEvent({ title: 'Our day', date: '2026-02-14', time: '25:99' })).toBeNull();
+  });
+});
+
 describe('backups', () => {
   it('exports and re-imports memories', () => {
     const json = createBackupJson([sample], new Date('2026-12-06T00:00:00Z'));
