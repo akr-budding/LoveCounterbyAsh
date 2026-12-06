@@ -1,0 +1,239 @@
+.app-header {
+  padding-top: calc(14px + env(safe-area-inset-top));
+}
+
+.app-header__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.today-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border);
+  background: var(--glass);
+  box-shadow: var(--shadow-sm);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.today-chip svg {
+  color: var(--rose);
+}
+
+.today-chip time {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.app-header__actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* ---------- Brand ---------- */
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 0 4px;
+  text-align: center;
+}
+
+.brand__logo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  margin-bottom: 6px;
+}
+
+.brand__logo-glow {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 140, 190, 0.55) 0%, rgba(190, 150, 255, 0.28) 45%, transparent 70%);
+  animation: glow-pulse 3.4s ease-in-out infinite;
+}
+
+.brand__logo-heart {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  filter: drop-shadow(0 8px 14px rgba(214, 58, 120, 0.4));
+  animation: heartbeat 2.6s ease-in-out infinite;
+}
+
+.brand__star {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  color: var(--lavender);
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+.brand__star--1 {
+  top: 6px;
+  left: -8px;
+}
+
+.brand__star--2 {
+  top: -6px;
+  left: 18px;
+  width: 7px;
+  height: 7px;
+  color: var(--rose-soft);
+  animation-delay: -0.4s;
+}
+
+.brand__star--3 {
+  top: -10px;
+  right: 14px;
+  animation-delay: -0.9s;
+}
+
+.brand__star--4 {
+  top: 10px;
+  right: -12px;
+  width: 12px;
+  height: 12px;
+  color: var(--rose-soft);
+  animation-delay: -1.3s;
+}
+
+.brand__star--5 {
+  bottom: 14px;
+  right: -18px;
+  width: 8px;
+  height: 8px;
+  animation-delay: -1.8s;
+}
+
+.brand__star--6 {
+  bottom: 4px;
+  left: -16px;
+  width: 9px;
+  height: 9px;
+  color: var(--rose-soft);
+  animation-delay: -2.2s;
+}
+
+.brand__star--7 {
+  top: 36px;
+  left: -26px;
+  width: 7px;
+  height: 7px;
+  animation-delay: -2.6s;
+}
+
+.brand__title {
+  padding: 0 0.12em 0.08em;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(2.15rem, 9vw, 3.2rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: transparent;
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.brand__ornament {
+  font-style: normal;
+  font-size: 0.6em;
+  vertical-align: 0.2em;
+}
+
+.brand__subtitle {
+  margin-top: 4px;
+  font-family: var(--font-script);
+  font-size: clamp(1.25rem, 4.8vw, 1.5rem);
+  font-weight: 600;
+  color: var(--rose);
+}
+
+/* ---------- Settings menu ---------- */
+
+.menu {
+  position: relative;
+}
+
+.menu__panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 30;
+  width: min(280px, calc(100vw - 28px));
+  padding: 8px;
+  border-radius: 22px;
+  border: 1px solid var(--glass-border);
+  background: var(--modal-bg);
+  box-shadow: var(--shadow-lg);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  transform-origin: top right;
+  animation: menu-in 0.2s var(--ease-out);
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(-4px);
+  }
+}
+
+.menu__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  text-align: left;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text);
+  transition: background 0.15s ease;
+}
+
+.menu__item svg {
+  color: var(--rose);
+}
+
+.menu__item small {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-faint);
+}
+
+.menu__item:hover,
+.menu__item:focus-visible {
+  outline: none;
+  background: var(--pink-tint);
+}
+
+.menu__separator {
+  height: 1px;
+  margin: 6px 10px;
+  background: var(--line);
+}

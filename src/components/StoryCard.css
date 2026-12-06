@@ -1,0 +1,214 @@
+.story-card {
+  padding: 22px 20px 18px;
+  overflow: hidden;
+}
+
+.story-card::before {
+  content: '';
+  position: absolute;
+  top: -120px;
+  right: -90px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(190, 150, 255, 0.38), transparent 65%);
+  pointer-events: none;
+}
+
+.story-card::after {
+  content: '';
+  position: absolute;
+  bottom: -120px;
+  left: -80px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 160, 205, 0.32), transparent 65%);
+  pointer-events: none;
+}
+
+.story-card > * {
+  position: relative;
+}
+
+/* Seven little stars — a quiet constellation in the corner. */
+.story-card__stars {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 92px;
+  height: 52px;
+  pointer-events: none;
+}
+
+.story-card__star {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  color: var(--lavender);
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+
+.story-card__star--1 { top: 30px; left: 0; animation-delay: 0s; }
+.story-card__star--2 { top: 14px; left: 16px; width: 7px; height: 7px; color: var(--rose-soft); animation-delay: -0.5s; }
+.story-card__star--3 { top: 22px; left: 34px; width: 11px; height: 11px; animation-delay: -1s; }
+.story-card__star--4 { top: 4px; left: 48px; width: 8px; height: 8px; color: var(--rose-soft); animation-delay: -1.5s; }
+.story-card__star--5 { top: 18px; left: 62px; width: 10px; height: 10px; animation-delay: -2s; }
+.story-card__star--6 { top: 0; left: 78px; width: 7px; height: 7px; color: var(--rose-soft); animation-delay: -2.5s; }
+.story-card__star--7 { top: 34px; left: 82px; width: 9px; height: 9px; animation-delay: -2.9s; }
+
+.story-card__title {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--heading);
+}
+
+.story-card__since {
+  margin-top: 6px;
+  font-size: 0.93rem;
+  color: var(--text-soft);
+  overflow-wrap: anywhere;
+}
+
+.story-card__since strong {
+  color: var(--rose-strong);
+}
+
+.story-card__empty {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  color: var(--text-soft);
+}
+
+/* ---------- Big counter tiles ---------- */
+
+.story-counter {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 560px) and (max-width: 1023px) {
+  .story-counter {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.story-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 12px 4px 10px;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid var(--pill-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    var(--shadow-sm);
+}
+
+.story-tile__value {
+  display: block;
+  font-size: clamp(1.5rem, 6.4vw, 1.95rem);
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  animation: tick-pop 0.45s var(--ease-out);
+}
+
+.story-tile__unit {
+  margin-top: 3px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.story-tile--years { background: var(--pill-years-bg); }
+.story-tile--years .story-tile__value { color: var(--pill-years-ink); }
+.story-tile--months { background: var(--pill-months-bg); }
+.story-tile--months .story-tile__value { color: var(--pill-months-ink); }
+.story-tile--days { background: var(--pill-days-bg); }
+.story-tile--days .story-tile__value { color: var(--pill-days-ink); }
+.story-tile--hours { background: var(--pill-hours-bg); }
+.story-tile--hours .story-tile__value { color: var(--pill-hours-ink); }
+.story-tile--minutes { background: var(--pill-minutes-bg); }
+.story-tile--minutes .story-tile__value { color: var(--pill-minutes-ink); }
+.story-tile--seconds { background: var(--pill-seconds-bg); }
+.story-tile--seconds .story-tile__value { color: var(--pill-seconds-ink); }
+
+/* ---------- Stats ---------- */
+
+.story-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 14px 0 0;
+}
+
+.story-stat {
+  min-width: 0;
+  padding: 10px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+}
+
+.story-stat dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.story-stat dd {
+  margin: 2px 0 0;
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  color: var(--rose-strong);
+}
+
+.story-stat--wide {
+  grid-column: 1 / -1;
+}
+
+.story-stat--wide dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+}
+
+.story-stat__next-title {
+  font-weight: 700;
+  color: var(--heading);
+  overflow-wrap: anywhere;
+}
+
+.story-stat__next-when {
+  font-weight: 700;
+  color: var(--lavender-strong);
+}
+
+.story-stat__muted {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-soft);
+}

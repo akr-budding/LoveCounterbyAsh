@@ -1,0 +1,131 @@
+.app-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--bg-wash);
+  transition: background 0.5s ease;
+}
+
+.app-background--lock {
+  background: var(--lock-wash);
+}
+
+/* Soft "concert light" glows drifting slowly in the background. */
+.bg-glow {
+  position: absolute;
+  border-radius: 50%;
+  animation: drift 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.bg-glow--one {
+  width: 75vmax;
+  height: 75vmax;
+  top: -34vmax;
+  left: -26vmax;
+  background: radial-gradient(circle, var(--glow-1) 0%, transparent 62%);
+}
+
+.bg-glow--two {
+  width: 62vmax;
+  height: 62vmax;
+  top: -8vmax;
+  right: -30vmax;
+  background: radial-gradient(circle, var(--glow-2) 0%, transparent 62%);
+  animation-duration: 28s;
+  animation-delay: -8s;
+}
+
+.bg-glow--three {
+  width: 85vmax;
+  height: 62vmax;
+  bottom: -36vmax;
+  left: 6vmax;
+  background: radial-gradient(ellipse, var(--glow-3) 0%, transparent 62%);
+  animation-duration: 32s;
+  animation-delay: -14s;
+}
+
+.app-background--lock .bg-glow--one {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.55) 0%, transparent 60%);
+}
+
+[data-theme='dark'] .app-background--lock .bg-glow--one {
+  background: radial-gradient(circle, rgba(255, 90, 165, 0.35) 0%, transparent 60%);
+}
+
+/* Twinkling stars */
+.bg-star {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  opacity: 0.15;
+  animation: twinkle var(--duration) ease-in-out var(--delay) infinite;
+}
+
+.bg-star svg,
+.bg-float svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.app-background--lock .bg-star.tone-pink {
+  color: #fff;
+}
+
+/* Floating hearts */
+.bg-float {
+  position: absolute;
+  bottom: -48px;
+  width: var(--size);
+  height: var(--size);
+  opacity: 0;
+  animation: float-up var(--duration) linear var(--delay) infinite;
+  will-change: transform, opacity;
+}
+
+.bg-float__sway {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: sway 3.8s ease-in-out infinite alternate;
+}
+
+@keyframes float-up {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--peak);
+  }
+  85% {
+    opacity: var(--peak);
+  }
+  100% {
+    transform: translate3d(0, -112vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: translateX(calc(var(--sway) * -0.5)) rotate(-12deg);
+  }
+  to {
+    transform: translateX(calc(var(--sway) * 0.5)) rotate(12deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-float {
+    display: none;
+  }
+
+  .bg-star {
+    opacity: 0.55;
+  }
+}

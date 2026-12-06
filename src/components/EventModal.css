@@ -1,0 +1,249 @@
+/* ---------- Shared modal layout ---------- */
+
+.event-form {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.modal-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px 20px 6px;
+}
+
+.modal-head__icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  color: #fff;
+  background: var(--grad-primary);
+  box-shadow: var(--shadow-glow);
+}
+
+.modal-head__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.modal-head h2 {
+  font-family: var(--font-display);
+  font-size: 1.42rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--heading);
+}
+
+.modal-head p {
+  margin-top: 3px;
+  font-size: 0.92rem;
+  color: var(--text-soft);
+}
+
+.event-form__body {
+  display: grid;
+  flex: 1 1 auto;
+  gap: 16px;
+  min-height: 0;
+  padding: 14px 20px 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 20px calc(18px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+}
+
+.modal-actions .btn {
+  flex: 1;
+}
+
+.modal-actions--center {
+  justify-content: center;
+  border-top: 0;
+}
+
+@media (min-width: 640px) {
+  .modal-head {
+    padding: 24px 24px 6px;
+  }
+
+  .event-form__body {
+    padding: 16px 24px 12px;
+  }
+
+  .modal-actions {
+    padding: 16px 24px 22px;
+  }
+
+  .modal-actions .btn {
+    flex: 0 0 auto;
+    min-width: 140px;
+  }
+}
+
+/* ---------- Fields ---------- */
+
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field__label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.field__required {
+  color: var(--rose);
+}
+
+.field__optional {
+  font-weight: 500;
+  color: var(--text-faint);
+}
+
+.field__input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  border: 1.5px solid var(--input-border);
+  background: var(--input-bg);
+  font-size: 16px; /* 16px stops iOS from zooming in on focus */
+  font-weight: 600;
+  color: var(--text);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.field__input::placeholder {
+  color: var(--text-faint);
+  font-weight: 500;
+}
+
+.field__input:hover {
+  border-color: var(--input-border-hover);
+}
+
+.field__input:focus {
+  border-color: var(--rose);
+  box-shadow: var(--focus-ring);
+}
+
+.field__input::-webkit-date-and-time-value {
+  min-height: 1.5em;
+  text-align: left;
+}
+
+.field__input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+.field.has-error .field__input {
+  border-color: var(--danger);
+}
+
+.field.has-error .field__input:focus {
+  box-shadow: 0 0 0 4px var(--danger-tint);
+}
+
+.field__error {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--danger);
+  animation: fade-up 0.25s var(--ease-out);
+}
+
+.field__textarea {
+  min-height: 116px;
+  resize: vertical;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.field__count {
+  justify-self: end;
+  font-size: 0.76rem;
+  color: var(--text-faint);
+}
+
+.field-row {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 420px) {
+  .field-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+.event-form__future {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--lavender-tint);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--lavender-strong);
+  animation: fade-up 0.3s var(--ease-out);
+}
+
+/* ---------- Delete confirmation ---------- */
+
+.confirm {
+  padding: 26px 22px 0;
+  text-align: center;
+}
+
+.confirm__icon {
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  color: var(--danger);
+  background: var(--danger-tint);
+  box-shadow: 0 0 0 8px rgba(255, 107, 138, 0.08);
+}
+
+.confirm__title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--heading);
+}
+
+.confirm__text {
+  margin: 8px auto 0;
+  max-width: 330px;
+  color: var(--text-soft);
+  overflow-wrap: anywhere;
+}
+
+.confirm__text strong {
+  color: var(--rose-strong);
+}

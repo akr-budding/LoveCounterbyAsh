@@ -1,0 +1,107 @@
+.timeline {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 30px;
+  list-style: none;
+}
+
+/* The glowing line that threads every memory together. */
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  bottom: 24px;
+  left: 11px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--grad-line);
+  box-shadow: 0 0 12px rgba(236, 92, 151, 0.35);
+}
+
+.timeline__item {
+  position: relative;
+  margin-bottom: 18px;
+  animation: fade-up 0.55s var(--ease-out) both;
+  animation-delay: calc(var(--stagger, 0) * 45ms);
+}
+
+.timeline__dot {
+  position: absolute;
+  top: 22px;
+  left: -30px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--grad-primary);
+  box-shadow:
+    0 0 0 4px var(--glass-strong),
+    0 6px 16px -4px rgba(236, 92, 151, 0.75);
+}
+
+.timeline__item.is-future .timeline__dot {
+  background: linear-gradient(135deg, #cdb4ff, #8d66ec);
+  box-shadow:
+    0 0 0 4px var(--glass-strong),
+    0 6px 16px -4px rgba(141, 102, 236, 0.75);
+}
+
+/* Year and section markers */
+.timeline__divider {
+  position: relative;
+  margin: 4px 0 14px;
+  animation: fade-in 0.4s ease both;
+}
+
+.timeline__divider:not(:first-child) {
+  margin-top: 10px;
+}
+
+.timeline__divider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -24px;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--rose-soft);
+  background: var(--glass-strong);
+}
+
+.timeline__divider span {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--glass-strong);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rose-strong);
+}
+
+.timeline__divider--future span {
+  color: var(--lavender-strong);
+}
+
+.timeline__divider--future::before {
+  border-color: var(--lavender);
+}
+
+.timeline__note {
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 1.5px dashed var(--line);
+  background: var(--surface-soft);
+  font-size: 0.92rem;
+  color: var(--text-soft);
+}

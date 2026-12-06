@@ -1,0 +1,48 @@
+.heart-burst {
+  position: fixed;
+  z-index: 55;
+  left: 50%;
+  bottom: 22vh;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.heart-burst__piece {
+  position: absolute;
+  top: -13px;
+  left: -13px;
+  width: 26px;
+  height: 26px;
+  opacity: 0;
+  animation: heart-burst 1.55s var(--ease-out) var(--d) forwards;
+}
+
+.heart-burst__piece svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes heart-burst {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.2) rotate(0deg);
+  }
+  15% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) scale(var(--s)) rotate(var(--r));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heart-burst {
+    display: none;
+  }
+}

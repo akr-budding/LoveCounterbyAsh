@@ -1,0 +1,133 @@
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 22px 26px;
+  text-align: center;
+  animation: fade-up 0.6s var(--ease-out) both;
+}
+
+.empty-state--compact {
+  padding: 26px 20px 22px;
+}
+
+.empty-state__art {
+  width: 190px;
+  height: auto;
+  margin-bottom: 10px;
+  animation: float-soft 4.2s ease-in-out infinite;
+}
+
+.empty-state__icon {
+  margin-bottom: 10px;
+  color: var(--rose-soft);
+}
+
+.empty-state__title {
+  font-family: var(--font-display);
+  font-size: 1.36rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--heading);
+  overflow-wrap: anywhere;
+}
+
+.empty-state__text {
+  max-width: 390px;
+  margin: 8px 0 20px;
+  color: var(--text-soft);
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* ---------- Love letter illustration ---------- */
+
+.letter-back {
+  fill: #ffcfe2;
+}
+
+.letter-env-top {
+  stop-color: #ffeaf2;
+}
+
+.letter-env-bottom {
+  stop-color: #ffc6dc;
+}
+
+.letter-paper rect {
+  fill: #fff;
+  stroke: rgba(236, 92, 151, 0.22);
+  stroke-width: 1.5;
+}
+
+.letter-paper {
+  animation: letter-peek 3.6s ease-in-out infinite;
+}
+
+.letter-lines {
+  fill: none;
+  stroke: #ffcde0;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.letter-fold {
+  fill: none;
+  stroke: rgba(214, 58, 120, 0.2);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.letter-sparkles path {
+  fill: var(--lavender);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle 2.8s ease-in-out infinite;
+}
+
+.letter-sparkles path:nth-child(2) {
+  fill: var(--rose-soft);
+  animation-delay: -0.9s;
+}
+
+.letter-sparkles path:nth-child(3) {
+  animation-delay: -1.8s;
+}
+
+[data-theme='dark'] .letter-back {
+  fill: #5b2453;
+}
+
+[data-theme='dark'] .letter-env-top {
+  stop-color: #7a2f68;
+}
+
+[data-theme='dark'] .letter-env-bottom {
+  stop-color: #4d1f52;
+}
+
+[data-theme='dark'] .letter-paper rect {
+  fill: #fdeef6;
+}
+
+[data-theme='dark'] .letter-fold {
+  stroke: rgba(255, 170, 215, 0.25);
+}
+
+@keyframes letter-peek {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}

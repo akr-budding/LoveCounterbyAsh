@@ -1,0 +1,87 @@
+/* Top of the screen: clear of bottom-sheet dialogs and the floating "+" button. */
+.toast-region {
+  position: fixed;
+  z-index: 60;
+  left: 50%;
+  top: calc(12px + env(safe-area-inset-top));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: min(460px, calc(100vw - 28px));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  padding: 10px 8px 10px 18px;
+  border-radius: 22px;
+  border: 1px solid var(--glass-border);
+  background: var(--modal-bg);
+  box-shadow: var(--shadow-lg);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  font-size: 0.93rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+  pointer-events: auto;
+  animation: toast-in 0.38s var(--ease-spring) both;
+}
+
+.toast--love {
+  box-shadow: var(--shadow-lg), inset 3px 0 0 var(--rose);
+}
+
+.toast--warn {
+  color: var(--warn);
+  box-shadow: var(--shadow-lg), inset 3px 0 0 var(--warn);
+}
+
+.toast--neutral {
+  box-shadow: var(--shadow-lg), inset 3px 0 0 var(--lavender);
+}
+
+.toast__message {
+  flex: 1;
+  min-width: 0;
+}
+
+.toast__action {
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 6px 16px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--grad-primary);
+  color: #fff;
+  font-weight: 700;
+}
+
+.toast__close {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-faint);
+}
+
+.toast__close:hover {
+  background: var(--pink-tint);
+  color: var(--rose-strong);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.96);
+  }
+}

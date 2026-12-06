@@ -1,0 +1,238 @@
+.event-card {
+  padding: 18px 18px 10px;
+  overflow: hidden;
+  scroll-margin: 24px;
+  transition:
+    transform 0.25s var(--ease-out),
+    box-shadow 0.25s ease;
+}
+
+/* Thin gradient ribbon on top + a soft corner glow. */
+.event-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 22px;
+  right: 22px;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: var(--grad-primary);
+  opacity: 0.8;
+}
+
+.event-card::after {
+  content: '';
+  position: absolute;
+  top: -70px;
+  right: -70px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 160, 205, 0.3), transparent 65%);
+  pointer-events: none;
+}
+
+.event-card.is-future::before {
+  background: linear-gradient(90deg, #cdb4ff, #8d66ec);
+}
+
+.event-card.is-future::after {
+  background: radial-gradient(circle, rgba(185, 150, 255, 0.32), transparent 65%);
+}
+
+.event-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: hover) {
+  .event-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg), inset 0 0 0 1px var(--glass-edge);
+  }
+}
+
+.event-card.is-spotlight {
+  animation: spotlight 2.6s ease-out;
+}
+
+/* ---------- Head ---------- */
+
+.event-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px 10px;
+}
+
+.event-card__title {
+  flex: 1 1 180px;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: 1.34rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--heading);
+  overflow-wrap: anywhere;
+}
+
+.event-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 3px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge--future {
+  color: var(--lavender-strong);
+  background: var(--lavender-tint);
+}
+
+.badge--today {
+  color: var(--rose-strong);
+  background: var(--pink-tint);
+}
+
+.badge--anniversary {
+  color: #fff;
+  background: var(--grad-primary);
+}
+
+/* ---------- Date & time ---------- */
+
+.event-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 8px;
+}
+
+.meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--text-soft);
+}
+
+.meta-chip svg {
+  color: var(--rose);
+}
+
+.event-card.is-future .meta-chip svg {
+  color: var(--lavender);
+}
+
+/* ---------- Notes ---------- */
+
+.event-notes {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--lavender);
+  background: var(--surface-soft);
+}
+
+.event-notes__label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--lavender-strong);
+}
+
+.event-notes__text {
+  margin-top: 4px;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.event-notes__text::before {
+  content: '“';
+}
+
+.event-notes__text::after {
+  content: '”';
+}
+
+.event-notes__text.is-clamped {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  -webkit-box-orient: vertical;
+}
+
+.event-notes__toggle {
+  min-height: 32px;
+  margin-top: 2px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--rose-strong);
+}
+
+/* ---------- Actions ---------- */
+
+.event-card__actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 14px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+}
+
+.card-action {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--tap);
+  padding: 0 8px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-soft);
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.card-action:hover {
+  background: var(--pink-tint);
+  color: var(--rose-strong);
+}
+
+.card-action--danger:hover {
+  background: var(--danger-tint);
+  color: var(--danger);
+}
+
+@media (max-width: 359px) {
+  .card-action span {
+    display: none;
+  }
+}
